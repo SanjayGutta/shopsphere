@@ -2,46 +2,90 @@
 import React, { useState } from 'react'
 import AdminLogin from './Admin/AdminLogin'
 import UsersLogin from './Users/UsersLogin'
-import { Link } from 'react-router-dom'
+import UserRegister from './Users/UserRegister'
+import { ToastContainer } from 'react-toastify'
+import 'react-toastify/dist/ReactToastify.css'
 import bg from '../assets/ShopSphere.png'
 
 const LandingPage = () => {
 
-    let [bool, setBool] = useState(true)
+    let [selected, setSelected] = useState("")
+    let [showRegister, setShowRegister] = useState(false)
 
-    let handleBool = () => {
-        setBool(!bool)
+    let handleBack = () => {
+        setSelected("")
+        setShowRegister(false)
     }
 
     return (
         <>
             <div
                 className="landing-page"
-                style={{
-                    backgroundImage: `url(${bg})`
-                }}
+                style={{ backgroundImage: `url(${bg})` }}
             >
                 <div className="container">
 
-                    <div className="btnbox">
+                    {!selected && !showRegister && (
+                        <>
+                            <div className="btnbox">
+                                <button onClick={() => setSelected("admin")}>
+                                    Admin
+                                </button>
+
+                                <button onClick={() => setSelected("user")}>
+                                    User
+                                </button>
+                            </div>
+
+                            <div className="forget">
+                                <p>
+                                    New User?
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowRegister(true)}
+                                    >
+                                        Register Here
+                                    </button>
+                                </p>
+                            </div>
+                        </>
+                    )}
+
+                    {(selected || showRegister) && (
                         <button
-                            onClick={handleBool}
-                            className={bool ? "" : "ryt"}
+                            type="button"
+                            className="back-btn"
+                            onClick={handleBack}
                         >
-                            {bool ? "Admin" : "User"}
+                            ← Back
                         </button>
-                    </div>
+                    )}
 
                     <div className="formbox">
-                        {bool ? <AdminLogin /> : <UsersLogin />}
-                    </div>
 
-                    <div className="forget">
-                        <Link>Forgotten Password?</Link>
+                        {selected === "admin" && (
+                            <AdminLogin />
+                        )}
+
+                        {selected === "user" && !showRegister && (
+                            <UsersLogin />
+                        )}
+
+                        {showRegister && (
+                            <UserRegister
+                                onRegistered={() => {
+                                    setShowRegister(false)
+                                    setSelected("user")
+                                }}
+                            />
+                        )}
+
                     </div>
 
                 </div>
             </div>
+
+            <ToastContainer position="top-right" autoClose={2500} />
         </>
     )
 }

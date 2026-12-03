@@ -5,100 +5,212 @@ import { useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify'
 
 const UsersLogin = () => {
-  let navigate = useNavigate()
-  let [usersData, setusersData] = useState([])
 
-  let fetchiapi = async () => {
-    try {
-      let resp = await axios.get(`http://localhost:4000/users`)
-      setusersData(resp.data)
-    } catch (error) {
-      toast.error(`failed to fetch:${error}`)
-    }
-  }
+    let navigate = useNavigate()
 
-  useEffect(() => {
-    fetchiapi()
-  }, [])
+    let [usersData, setUsersData] = useState([])
+    let [showForgot, setShowForgot] = useState(false)
 
-  let allusersemails = usersData.map(elem => elem.email)
-
-  let [formData, setFormdata] = useState({
-    emailfield: "",
-    Passwordfield: ""
-  })
-
-  let handleInput = (e) => {
-    let key = e.target.name
-    let val = e.target.value
-
-    setFormdata({
-      ...formData,
-      [key]: val
+    let [formData, setFormData] = useState({
+        emailfield: "",
+        Passwordfield: ""
     })
-  }
 
-  let handleSubmit = (e) => {
-    e.preventDefault()
+    let [resetData, setResetData] = useState({
+        email: "",
+        newPassword: "",
+        confirmPassword: ""
+    })
 
-    let { emailfield, Passwordfield } = formData
+    let fetchApi = async () => {
+        try {
+            let resp = await axios.get('http://localhost:4000/users')
+            setUsersData(resp.data)
+        }
+        catch (error) {
+            toast.error("Failed to fetch users")
+        }
+    }
 
-    let emailindex = allusersemails.indexOf(emailfield)
-    let successborder = 'solid 2px green'
-    let errorborder = 'solid 2px red'
+    useEffect(() => {
+        fetchApi()
+    }, [])
 
-    if (emailindex !== -1) {
-      e.target[0].style.border = successborder
+    let handleInput = (e) => {
+        let { name, value } = e.target
 
-      let userpassword = usersData[emailindex].Password
+        setFormData({
+            ...formData,
+            [name]: value
+        })
+    }
 
-      if (Passwordfield === userpassword) {
+    let handleResetInput = (e) => {
+        let { name, value } = e.target
+
+        setResetData({
+            ...resetData,
+            [name]: value
+        })
+    }
+
+    let handleSubmit = (e) => {
+        e.preventDefault()
+
+        let user = usersData.find(
+            elem => elem.email.toLowerCase() === formData.emailfield.trim().toLowerCase()
+        )
+
+        if (!user) {
+            toast.error("Email is Invalid")
+            return
+        }
+
+        if (formData.Passwordfield !== user.Password) {
+            toast.error("Password is Invalid")
+            return
+        }
+
         toast.success("Login Success")
-        e.target[1].style.border = successborder
 
         localStorage.setItem('userLogin', 'true')
 
         navigate('/usersportal', { replace: true })
-      }
-      else {
-        toast.error("password is invalid")
-        e.target[1].style.border = errorborder
-      }
     }
-    else {
-      toast.error("email is invalid")
+
+    let handleForgot = async (e) => {
+        e.preventDefault()
+
+        try {
+            let user = usersData.find(
+                elem => elem.email.toLowerCase() === resetData.email.trim().toLowerCase()
+            )
+
+            if (!user) {
+                toast.error("Email is not Registered")
+                return
+            }
+
+            if (resetData.newPassword.length < 6) {
+                toast.error("Password must contain at least 6 characters")
+                return
+            }
+
+            if (resetData.newPassword !== resetData.confirmPassword) {
+                toast.error("Passwords do not match")
+                return
+            }
+
+            await axios.patch(
+                `http://localhost:4000/users/${user.id}`,
+                { Password: resetData.newPassword }
+            )
+
+            toast.success("Password Updated Successfully")
+
+            setShowForgot(false)
+
+            setResetData({
+                email: "",
+                newPassword: "",
+                confirmPassword: ""
+            })
+
+            fetchApi()
+        }
+        catch (error) {
+            toast.error("Failed to reset password")
+        }
     }
-  }
 
-  return (
-    <>
-      <div className="user-login">
-        <form onSubmit={handleSubmit}>
-          <input
-            type="email"
-            placeholder="Enter Your E-mail Address"
-            onChange={handleInput}
-            name="emailfield"
-            value={formData.emailfield}
-            required
-          />
+    return (
+        <div className="user-login">
 
-          <input
-            type="password"
-            placeholder="Enter Your Password"
-            onChange={handleInput}
-            name="Passwordfield"
-            value={formData.Passwordfield}
-            required
-          />
+            {showForgot ? (
 
-          <button type="submit">
-            User Login
-          </button>
-        </form>
-      </div>
-    </>
-  )
+                <form onSubmit={handleForgot}>
+                    <h2>Forgot Password</h2>
+
+                    <input
+                        type="email"
+                        placeholder="Enter Registered Email"
+                        name="email"
+                        value={resetData.email}
+                        onChange={handleResetInput}
+                        required
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Enter New Password"
+                        name="newPassword"
+                        value={resetData.newPassword}
+                        onChange={handleResetInput}
+                        required
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Confirm New Password"
+                        name="confirmPassword"
+                        value={resetData.confirmPassword}
+                        onChange={handleResetInput}
+                        required
+                    />
+
+                    <button type="submit">
+                        Reset Password
+                    </button>
+
+                    <button
+                        type="button"
+                        onClick={() => setShowForgot(false)}
+                    >
+                        Back to Login
+                    </button>
+                </form>
+
+            ) : (
+
+                <form onSubmit={handleSubmit}>
+                    <h2>User Login</h2>
+
+                    <input
+                        type="email"
+                        placeholder="Enter Your E-mail Address"
+                        name="emailfield"
+                        value={formData.emailfield}
+                        onChange={handleInput}
+                        required
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Enter Your Password"
+                        name="Passwordfield"
+                        value={formData.Passwordfield}
+                        onChange={handleInput}
+                        required
+                    />
+
+                    <button type="submit">
+                        User Login
+                    </button>
+
+                    <div className="forget">
+                        <button
+                            type="button"
+                            onClick={() => setShowForgot(true)}
+                        >
+                            Forgot Password?
+                        </button>
+                    </div>
+                </form>
+
+            )}
+
+        </div>
+    )
 }
 
 export default UsersLogin

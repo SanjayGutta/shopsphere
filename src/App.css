@@ -12,7 +12,6 @@
     .container {
         width: 38%;
         min-height: 40vh;
-        /* background: rgb(10, 12, 5); */
         border-radius: 20px;
         margin-left: 5vw;
         padding: 2vh 2vw;
@@ -20,26 +19,40 @@
 
         .btnbox {
             height: 8vh;
-            width: 55%;
+            width: 100%;
             margin: 2vh auto;
-            border-radius: 10vh;
-            overflow: hidden;
-            /* border: 1px solid black; */
+            display: flex;
+            justify-content: center;
+            gap: 2vw;
 
             button {
                 height: 100%;
-                width: 50%;
+                width: 40%;
                 font-size: large;
                 font-weight: bold;
                 border: none;
+                border-radius: 10px;
                 box-shadow: 0 0 10px black;
                 cursor: pointer;
                 transition: all 0.5s;
-               background: linear-gradient(rgb(247, 198, 73));
+                background: linear-gradient(rgb(247, 198, 73));
             }
+        }
 
-            .ryt {
-                margin-left: 50%;
+        .back-btn {
+            padding: 1vh 1.5vw;
+            margin-bottom: 1vh;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(rgb(247, 198, 73));
+            font-size: medium;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+
+            &:hover {
+                transform: scale(1.05);
+                box-shadow: 0 0 8px black;
             }
         }
 
@@ -54,6 +67,12 @@
                 align-items: center;
                 gap: 2vh;
 
+                h2 {
+                    text-align: center;
+                    color: rgb(168, 209, 4);
+                    margin-bottom: 1vh;
+                }
+
                 input {
                     width: 100%;
                     padding: 1.5vh 1vw;
@@ -64,6 +83,10 @@
                     box-sizing: border-box;
                     background: linear-gradient(rgb(248, 223, 161));
                     color: black;
+
+                    &:focus {
+                        border: 2px solid orange;
+                    }
                 }
 
                 button {
@@ -74,6 +97,92 @@
                     border: none;
                     border-radius: 8px;
                     background: linear-gradient(rgb(247, 198, 73));
+                    transition: all 0.3s;
+
+                    &:hover {
+                        transform: scale(1.04);
+                        box-shadow: 0 0 8px black;
+                    }
+                }
+
+                .forgot-password {
+                    width: 100%;
+                    text-align: center;
+                    margin-top: 0;
+                    padding: 0;
+
+                    button {
+                        width: auto !important;
+                        height: auto !important;
+                        padding: 0 !important;
+                        font-size: 15px;
+                        font-weight: bold;
+                        color: rgb(232, 10, 10);
+                        background: transparent !important;
+                        background-color: transparent !important;
+                        border: none !important;
+                        border-radius: 0;
+                        outline: none;
+                        cursor: pointer;
+                        white-space: nowrap;
+                        text-decoration: underline;
+                        box-shadow: none !important;
+                        transform: none !important;
+
+                        &:hover,
+                        &:focus,
+                        &:active {
+                            text-decoration: underline;
+                            background: transparent !important;
+                            background-color: transparent !important;
+                            border: none !important;
+                            outline: none;
+                            transform: none !important;
+                            box-shadow: none !important;
+                        }
+                    }
+                }
+            }
+
+            .user-register {
+                h2 {
+                    text-align: center;
+                    color: rgb(59, 239, 62);
+                }
+
+                form {
+                    input {
+                        width: 100%;
+                        padding: 1.5vh 1vw;
+                    }
+
+                    button {
+                        width: 40%;
+                    }
+                }
+            }
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 1vh;
+            padding: 1vh;
+
+            p {
+                margin-top: 12px;
+                font-size: 16px;
+
+                button {
+                    border: none;
+                    background: none;
+                    color: greenyellow;
+                    cursor: pointer;
+                    margin-left: 5px;
+                    font-weight: bold;
+
+                    &:hover {
+                        text-decoration: underline;
+                    }
                 }
             }
         }
@@ -83,17 +192,48 @@
             margin-top: 1vh;
             padding: 1vh;
 
-            a {
-                text-decoration: none;
-                color: rgb(232, 10, 10);
+            p {
+                margin-top: 12px;
+                font-size: 16px;
+                color: green !important;
+            }
 
-                &:hover {
+            button {
+                width: auto !important;
+                height: auto !important;
+                padding: 0 !important;
+                border: none !important;
+                outline: none;
+                background: transparent !important;
+                background-color: transparent !important;
+                color: yellow !important;
+                cursor: pointer;
+                font-size: 15px;
+                font-weight: bold;
+                text-decoration: underline;
+                white-space: nowrap;
+                box-shadow: none !important;
+                border-radius: 0;
+                transform: none !important;
+
+                &:hover,
+                &:focus,
+                &:active {
                     text-decoration: underline;
+                    background: transparent !important;
+                    background-color: transparent !important;
+                    border: none !important;
+                    outline: none;
+                    box-shadow: none !important;
+                    transform: none !important;
                 }
             }
         }
     }
 }
+
+
+
 
 
 .home-page {
@@ -628,59 +768,109 @@
 }
 
 .add-product {
-    height: 100vh;
+    min-height: 100vh;
+    width: 100%;
+    padding: 40px 20px;
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
+    justify-content: center;
+    background: #f4f5f7;
 
-    .formbox {
-        width: 40%;
-        padding: 20px;
-        background: rgb(227, 242, 253);
-        border-radius: 10px;
+    h2 {
+        width: 100%;
+        max-width: 550px;
+        text-align: center;
+        color: #232f3e;
+        font-size: 28px;
+        font-weight: 700;
+        margin-bottom: 25px;
+    }
 
-        h1 {
-            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
-            font-size: 25px;
-            color: goldenrod;
+    form {
+        width: 100%;
+        max-width: 550px;
+        padding: 30px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        background: #ffffff;
+        border-radius: 12px;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #d5d9df;
+            border-radius: 7px;
+            outline: none;
+            background: #fff;
+            color: #333;
+            font-size: 14px;
+            font-family: inherit;
+            transition: 0.3s ease;
+
+            &:focus {
+                border-color: #f3a847;
+                box-shadow: 0 0 0 3px rgba(243, 168, 71, 0.15);
+            }
+
+            &::placeholder {
+                color: #999;
+            }
+        }
+
+        textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        select {
+            cursor: pointer;
+            color: #555;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 7px;
+            background: #f3a847;
+            color: #232f3e;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s ease;
+
+            &:hover {
+                background: #e69525;
+                transform: translateY(-2px);
+            }
+
+            &:active {
+                transform: scale(0.98);
+            }
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .add-product {
+        padding: 25px 15px;
+
+        h2 {
+            font-size: 23px;
         }
 
         form {
-            .inputfields {
-                display: flex;
-                flex-direction: column;
-                gap: 15px;
-
-                input,
-                select {
-                    padding: 12px;
-                    font-size: 16px;
-                }
-
-                select {
-                    option {
-                        text-transform: uppercase;
-                    }
-                }
-            }
-
-            button {
-                display: block;
-                margin: 20px auto;
-                padding: 12px 25px;
-                cursor: pointer;
-                background-color: lightblue;
-                border-radius: 20px;
-            }
+            padding: 20px;
+            gap: 15px;
         }
     }
 }
 
-.product-card {
-    .category {
-        text-transform: lowercase;
-    }
-}
 
 .register {
     background: rgb(92, 111, 90);

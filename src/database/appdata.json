@@ -239,6 +239,30 @@
         "rate": "4.9",
         "count": "1000"
       }
+    },
+    {
+      "id": "AXYdzbfAqyg",
+      "title": "Speakers",
+      "price": "10000",
+      "description": "JBL XTREME 5 War Drum 5 Portable Outdoor Waterproof Wireless Bluetooth Music Speaker",
+      "category": "electronics",
+      "image": "https://i.pinimg.com/1200x/5e/d6/ea/5ed6eadb02c772423a405ea8ef7f169f.jpg",
+      "rating": {
+        "rate": "4.5",
+        "count": "50"
+      }
+    },
+    {
+      "title": "KFC Nonveg",
+      "price": "500",
+      "description": "Get updated 2026 menu prices for popular restaurants, including McDonald’s, KFC, Wendy’s, Whataburger, Chick-fil-A, In-N-Out, Sonic, Chipotle.",
+      "category": "Food Items",
+      "image": "https://i.pinimg.com/236x/b0/09/fb/b009fbf56d4a6f60a1f9906f88be7e6d.jpg",
+      "rating": {
+        "rate": "5",
+        "count": "500"
+      },
+      "id": "kdFNAxjP1DQ"
     }
   ],
   "users": [
